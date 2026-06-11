@@ -5,8 +5,6 @@ const loginButton = document.querySelector("#loginButton");
 const result = document.querySelector("#result");
 const attemptsInfo = document.querySelector("#attemptsInfo");
 const capsWarning = document.querySelector("#capsWarning");
-const strengthBar = document.querySelector("#strengthBar");
-const strengthText = document.querySelector("#strengthText");
 const traceInfo = document.querySelector("#traceInfo");
 const scanner = document.querySelector("#scanner");
 
@@ -55,13 +53,11 @@ form.addEventListener("submit", (event) => {
   }, 760);
 });
 
-passwordInput.addEventListener("input", updatePasswordStrength);
 usernameInput.addEventListener("keyup", updateCapsLockWarning);
 passwordInput.addEventListener("keyup", updateCapsLockWarning);
 usernameInput.addEventListener("blur", hideCapsLockWarning);
 passwordInput.addEventListener("blur", hideCapsLockWarning);
 
-updatePasswordStrength();
 updateTraceInfo(`TRACE IP: ${generateRandomIp()}`);
 
 function showResult(message, type) {
@@ -106,48 +102,6 @@ function updateCapsLockWarning(event) {
 
 function hideCapsLockWarning() {
   capsWarning.hidden = true;
-}
-
-function updatePasswordStrength() {
-  const password = passwordInput.value;
-  const score = getPasswordScore(password);
-  const labels = ["empty", "weak", "medium", "strong"];
-  const widths = ["0%", "33%", "66%", "100%"];
-
-  strengthBar.className = "";
-  strengthBar.style.width = widths[score];
-
-  if (score === 2) {
-    strengthBar.classList.add("medium");
-  }
-
-  if (score === 3) {
-    strengthBar.classList.add("strong");
-  }
-
-  strengthText.textContent = `Password strength: ${labels[score]}`;
-}
-
-function getPasswordScore(password) {
-  if (!password) {
-    return 0;
-  }
-
-  let score = 0;
-
-  if (password.length >= 4) {
-    score += 1;
-  }
-
-  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) {
-    score += 1;
-  }
-
-  if (/\d/.test(password) && /[^A-Za-z0-9]/.test(password)) {
-    score += 1;
-  }
-
-  return Math.min(score, 3);
 }
 
 function generateRandomIp() {

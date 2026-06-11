@@ -14,7 +14,7 @@ Mini project from Day 2 practice.
 - Level 2: hacker theme with black background and green terminal styling.
 - Level 3: after 3 wrong attempts the form is locked.
 - Level 4: wrong login shows a random security message.
-- Level 5 / Challenges: loading scan, fingerprint animation, CAPS LOCK warning, password strength meter and random IP trace.
+- Level 5 / Challenges: loading scan, fingerprint animation, CAPS LOCK warning and random IP trace.
 
 ## Code explanation
 
@@ -35,5 +35,4 @@ Important functions:
 - `updateAttemptsInfo()` shows how many attempts remain.
 - `lockSystem()` disables the form after too many failed attempts.
 - `getRandomSecurityMessage()` chooses a random message.
-- `updatePasswordStrength()` updates the strength meter.
 - `generateRandomIp()` creates a fake IP address.

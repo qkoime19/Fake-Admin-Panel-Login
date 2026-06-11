@@ -140,7 +140,6 @@ input:focus {
 }
 
 .caps-warning,
-.strength-text,
 .trace-info {
   margin: 0;
   font-size: 0.82rem;
@@ -149,34 +148,6 @@ input:focus {
 .caps-warning {
   color: #f7d154;
   font-weight: 800;
-}
-
-.strength-meter {
-  height: 8px;
-  overflow: hidden;
-  background: #092013;
-  border: 1px solid #1d7f3b;
-  border-radius: 999px;
-}
-
-.strength-meter span {
-  display: block;
-  width: 0%;
-  height: 100%;
-  background: #ff4d4d;
-  transition: width 180ms ease, background-color 180ms ease;
-}
-
-.strength-meter span.medium {
-  background: #f7d154;
-}
-
-.strength-meter span.strong {
-  background: #24ff6d;
-}
-
-.strength-text {
-  color: #7dff9f;
 }
 
 button {
