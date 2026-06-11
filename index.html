@@ -9,11 +9,20 @@
     <script src="script.js" defer></script>
   </head>
   <body>
+    <div class="matrix-bg" aria-hidden="true"></div>
+
     <main class="login-page">
       <section class="login-card" aria-labelledby="panel-title">
         <p class="eyebrow">Restricted Area</p>
         <h1 id="panel-title">Admin Panel Login</h1>
         <p class="terminal-line">SYSTEM STATUS: <span>ONLINE</span></p>
+
+        <div id="scanner" class="scanner" aria-hidden="true">
+          <div class="fingerprint">
+            <span></span>
+          </div>
+          <p>FINGERPRINT SCANNER READY</p>
+        </div>
 
         <form id="loginForm" class="login-form">
           <label for="username">Username</label>
@@ -21,12 +30,18 @@
 
           <label for="password">Password</label>
           <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <p id="capsWarning" class="caps-warning" hidden>CAPS LOCK ACTIVE</p>
+          <div class="strength-meter" aria-label="Password strength">
+            <span id="strengthBar"></span>
+          </div>
+          <p id="strengthText" class="strength-text">Password strength: empty</p>
 
           <button id="loginButton" type="submit">Login</button>
         </form>
 
         <p id="result" class="result" aria-live="polite">Waiting for credentials...</p>
         <p id="attemptsInfo" class="attempts-info">Attempts remaining: 3</p>
+        <p id="traceInfo" class="trace-info">TRACE IP: ---.---.---.---</p>
       </section>
     </main>
   </body>
