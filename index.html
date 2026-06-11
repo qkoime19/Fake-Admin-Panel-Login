@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Admin Panel Login</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="login-card" aria-labelledby="panel-title">
+        <p class="eyebrow">Restricted Area</p>
+        <h1 id="panel-title">Admin Panel Login</h1>
+
+        <form id="loginForm" class="login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username">
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password">
+
+          <button id="loginButton" type="submit">Login</button>
+        </form>
+
+        <p id="result" class="result" aria-live="polite">Waiting for credentials...</p>
+      </section>
+    </main>
+  </body>
+</html>
